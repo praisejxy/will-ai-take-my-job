@@ -1,0 +1,12 @@
+{
+  "name": "will-ai-take-my-job",
+  "version": "1.0.0",
+  "description": "A viral case-file style tool that predicts AI job automation risk and generates a shareable verdict card.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

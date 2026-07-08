@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Will AI Take My Job? — Case File</title>
+<meta name="description" content="Open a case file on your job. Get investigated. Receive your automation-risk verdict." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Will AI Take My Job? — Case File" />
+<meta property="og:description" content="Open a case file on your job and get your AI automation-risk verdict." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Newsreader:ital,wght@0,500;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ============ INTAKE SCREEN ============ -->
+  <section id="intake" class="screen intake-screen">
+    <header class="masthead">
+      <span class="masthead-tab">CASE FILES DIVISION</span>
+      <h1 class="masthead-title">WILL AI<br />TAKE MY JOB?</h1>
+      <p class="masthead-sub">Every case gets a full investigation. Yours starts now.</p>
+    </header>
+
+    <form id="intake-form" class="file-form" autocomplete="off">
+      <div class="field">
+        <label for="jobTitle">SUBJECT'S OCCUPATION <span class="req">*</span></label>
+        <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g. Radiologist, Copywriter, Truck Driver" maxlength="120" required />
+      </div>
+
+      <button type="button" id="toggle-details" class="text-toggle">+ Add case details (optional, sharpens the verdict)</button>
+
+      <div id="extra-details" class="extra-details hidden">
+        <div class="field">
+          <label for="experience">YEARS ON THE JOB</label>
+          <input type="text" id="experience" name="experience" placeholder="e.g. 6" />
+        </div>
+        <div class="field">
+          <label for="industry">INDUSTRY / SECTOR</label>
+          <input type="text" id="industry" name="industry" placeholder="e.g. Healthcare, Fintech, Retail" />
+        </div>
+        <div class="field">
+          <label for="tasks">KEY DAILY TASKS</label>
+          <textarea id="tasks" name="tasks" rows="2" placeholder="e.g. Reading scans, writing reports, patient consults"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">
+        <span class="btn-label">OPEN CASE FILE</span>
+      </button>
+      <p id="form-error" class="form-error hidden"></p>
+    </form>
+  </section>
+
+  <!-- ============ INVESTIGATING SCREEN ============ -->
+  <section id="investigating" class="screen investigating-screen hidden">
+    <div class="stamp-loader">
+      <div class="stamp-loader-ring"></div>
+      <p class="investigating-text" id="investigating-text">REVIEWING FILE…</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section id="result" class="screen result-screen hidden">
+    <div class="result-page" id="result-card">
+      <div class="case-header">
+        <span class="case-number" id="case-number">CASE NO. 000000</span>
+        <span class="case-status" id="case-filed">FILED · —</span>
+      </div>
+
+      <div class="case-title-block">
+        <span class="case-eyebrow">SUBJECT UNDER REVIEW</span>
+        <h2 class="case-job-title" id="result-job-title">—</h2>
+      </div>
+
+      <div class="stamp-zone">
+        <div class="stamp" id="verdict-stamp">SAFE</div>
+      </div>
+
+      <p class="case-headline" id="result-headline">—</p>
+
+      <div class="case-score-row">
+        <div class="score-meter">
+          <div class="score-meter-fill" id="score-meter-fill"></div>
+        </div>
+        <span class="score-number" id="score-number">0%</span>
+        <span class="score-label">AUTOMATION RISK</span>
+      </div>
+
+      <div class="redacted-block">
+        <span class="field-label">INVESTIGATOR'S NOTES</span>
+        <p class="case-explanation" id="result-explanation">—</p>
+      </div>
+
+      <div class="case-meta-row">
+        <div class="meta-col">
+          <span class="field-label">ESTIMATED TIMELINE</span>
+          <p id="result-timeline">—</p>
+        </div>
+      </div>
+
+      <div class="redacted-block">
+        <span class="field-label">RECOMMENDED ACTION</span>
+        <p class="case-action" id="result-action">—</p>
+      </div>
+
+      <div class="case-footer">
+        <span>willaitakemyjob.app</span>
+        <span class="case-footer-seal">◆ VERIFIED CASE FILE ◆</span>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button id="download-btn" class="btn-solid">DOWNLOAD CASE CARD</button>
+      <button id="share-btn" class="btn-solid btn-alt">SHARE</button>
+      <button id="again-btn" class="btn-text-only">Investigate another job →</button>
+    </div>
+
+    <div id="upsell" class="upsell">
+      <p>Want the full 12-page dossier on how to AI-proof this role?</p>
+      <button class="btn-outline" id="upsell-btn">Get the full report (coming soon)</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
